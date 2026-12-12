@@ -152,6 +152,26 @@ html, body {
       <div id="quiz-container" class="space-y-3"></div>
       <div id="moral-box" class="mt-3 bg-[#F0F5FA] rounded-2xl p-3 text-xs font-bold text-[#1E3F66]"></div>
     </div>
+
+    <!-- بطاقة باركود مجموعة قصص أداء معلمة روضة الفرح دلال حاجي -->
+    <div class="panel md:col-span-2 border-2 border-[#F4B41A]" style="background:linear-gradient(180deg,#FFFBEB,#FFFFFF)">
+      <div id="dalal-qr-card" class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="text-center sm:text-right flex-1 space-y-1.5">
+          <span class="inline-block bg-[#1E3F66] text-[#F4B41A] text-xs font-black px-3 py-1 rounded-full">🎙️ مكتبة القصص المرئية والصوتية</span>
+          <h3 class="text-lg font-black text-[#1E3F66]">مجموعة قصص أداء معلمة روضة الفرح: <span class="text-[#16A085]">دلال حاجي</span></h3>
+          <p class="text-xs font-bold text-slate-600 leading-relaxed">امسح الباركود بكاميرا الجوال أو الآيباد، أو اضغط على الزر أدناه لمشاهدة والاستماع إلى مجموعة القصص المتجددة عبر Google Drive.</p>
+          <div class="pt-2 flex flex-wrap justify-center sm:justify-start gap-2">
+            <a id="dalal-drive-btn" href="https://drive.google.com/drive/folders/1ZCEMTxYaQNa9AOOsKlnLEYlfoOw9sX1Q" target="_blank" rel="noopener noreferrer" class="btn-press inline-flex items-center gap-1.5 bg-[#1ABC9C] text-white font-black text-xs px-4 py-2.5 rounded-xl">📂 فتح مجموعة القصص</a>
+            <button type="button" class="btn-press bg-[#1E3F66] text-[#F4B41A] font-black text-xs px-4 py-2.5 rounded-xl" onclick="printDalalQrCard()">🖨️ طباعة بطاقة الباركود</button>
+          </div>
+        </div>
+        <div class="bg-[#F4B41A] p-3 rounded-3xl border-2 border-[#1E3F66] text-center shrink-0">
+          <div class="text-[11px] font-black text-[#1E3F66] mb-1">قصص أ. دلال حاجي</div>
+          <div id="dalal-qr-holder" class="w-36 h-36 bg-white p-2 rounded-2xl border-2 border-[#1E3F66] flex items-center justify-center mx-auto"></div>
+          <div class="text-[10px] font-black text-[#1E3F66] mt-1">امسح الكود وشاهد القصص 📱</div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- 2. قسم التلوين -->
@@ -252,6 +272,15 @@ html, body {
         <span class="text-xs font-black shrink-0">🔑 رمز جديد:</span>
         <input id="new-pin-input" type="password" inputmode="numeric" maxlength="12" placeholder="4 أرقام فأكثر" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border bg-white text-center text-sm">
         <button type="button" class="bg-[#1E3F66] text-[#F4B41A] text-xs font-black px-3 py-1.5 rounded-lg shrink-0" onclick="updateAdminPin()">حفظ</button>
+      </div>
+
+      <!-- تحديث رابط باركود قصص دلال حاجي -->
+      <div class="bg-[#E8F8F5] border border-[#1ABC9C] rounded-2xl p-3 space-y-2">
+        <h4 class="font-black text-[#1E3F66] text-xs">🎙️ رابط باركود قصص أ. دلال حاجي (Google Drive):</h4>
+        <div class="flex gap-2">
+          <input id="dalal-drive-input" type="url" placeholder="رابط مجلد قوقل درايف" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border bg-white text-xs">
+          <button type="button" class="bg-[#1ABC9C] text-white text-xs font-black px-3 py-1.5 rounded-lg shrink-0" onclick="updateDalalDriveUrl()">تحديث</button>
+        </div>
       </div>
 
       <!-- إضافة طفل جديد -->
@@ -377,7 +406,7 @@ html, body {
       <div class="border-t-2 border-[#1E3F66]/30"></div>
       <div class="text-xs font-black text-[#16A085]">اللجنة الإعلامية</div>
       <div class="text-xs font-black text-slate-500">توثيق</div>
-      <div class="text-base font-black text-[#1E3F66]">فاطمة بوكبر • آمنة العنزي</div>
+      <div class="text-base font-black text-[#1E3F66]">فاطمة بوكبر</div>
       <div class="text-xs font-black text-slate-500">انستغرام</div>
       <div class="text-base font-black text-[#1E3F66]">سارة خليفة</div>
     </div>
@@ -394,8 +423,10 @@ const STORAGE_KEYS = {
   students: 'bfn_students_v3',
   stories: 'bfn_stories_v3',
   logs: 'bfn_logs_v3',
-  pinHash: 'bfn_pin_hash_v1'
+  pinHash: 'bfn_pin_hash_v1',
+  dalalUrl: 'bfn_dalal_drive_v1'
 };
+const DEFAULT_DALAL_DRIVE_URL = 'https://drive.google.com/drive/folders/1ZCEMTxYaQNa9AOOsKlnLEYlfoOw9sX1Q';
 const DEFAULT_PIN_PLAIN = '1234';
 const DEFAULT_PIN_HASH = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4';
 
@@ -555,6 +586,13 @@ let stories = (() => {
 })();
 
 let exprLogs = loadFromStorage(STORAGE_KEYS.logs, DEFAULT_EXPR_LOGS);
+let dalalDriveUrl = (() => {
+  try {
+    return localStorage.getItem(STORAGE_KEYS.dalalUrl) || DEFAULT_DALAL_DRIVE_URL;
+  } catch (err) {
+    return DEFAULT_DALAL_DRIVE_URL;
+  }
+})();
 let activeStoryId = stories[0].id;
 let sceneIndex = 0;
 let autoplayTimer = null;
@@ -567,6 +605,49 @@ let teacherUnlocked = false;
 
 function getCurrentStory() {
   return stories.find((s) => s.id === activeStoryId) || stories[0];
+}
+
+function renderDalalStoriesQr() {
+  const url = dalalDriveUrl || DEFAULT_DALAL_DRIVE_URL;
+  const btn = $('dalal-drive-btn');
+  if (btn) btn.href = url;
+  const inp = $('dalal-drive-input');
+  if (inp) inp.value = url;
+  const holder = $('dalal-qr-holder');
+  if (!holder) return;
+  try {
+    const qr = qrcode(0, 'M');
+    qr.addData(url);
+    qr.make();
+    holder.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+  } catch (err) {
+    holder.textContent = 'QR';
+  }
+}
+
+function updateDalalDriveUrl() {
+  const nextUrl = $('dalal-drive-input').value.trim();
+  if (!nextUrl) { showToast('أدخلي رابط Google Drive أولاً', '⚠️'); return; }
+  dalalDriveUrl = nextUrl;
+  try { localStorage.setItem(STORAGE_KEYS.dalalUrl, dalalDriveUrl); } catch (err) {}
+  renderDalalStoriesQr();
+  showToast('تم تحديث رابط وباركود قصص أ. دلال حاجي', '✅');
+}
+
+function printDalalQrCard() {
+  const qrHtml = $('dalal-qr-holder') ? $('dalal-qr-holder').innerHTML : '';
+  printHtmlContent(
+    `<div style="border:4px solid #1E3F66;border-radius:24px;padding:30px;text-align:center;max-width:460px;margin:0 auto;background:#FFFBEB">
+      <div style="background:#1E3F66;color:#F4B41A;border-radius:14px;padding:8px 14px;font-weight:900;font-size:15px;margin-bottom:14px">
+        بالفرح نقرأ — روضة الفرح 🇰🇼
+      </div>
+      <div style="color:#16A085;font-weight:900;font-size:14px">مبادرة «طفل يقرأ» • منطقة مبارك الكبير التعليمية</div>
+      <h2 style="color:#1E3F66;font-size:22px;margin:10px 0 6px">مجموعة قصص أداء معلمة الروضة</h2>
+      <div style="display:inline-block;background:#F4B41A;color:#1E3F66;font-weight:900;font-size:18px;padding:6px 20px;border-radius:999px;margin-bottom:16px">أ. دلال حاجي</div>
+      <div style="width:210px;height:210px;margin:0 auto;background:#FFFFFF;padding:12px;border-radius:18px;border:3px solid #1E3F66">${qrHtml}</div>
+      <p style="color:#1E3F66;font-weight:900;font-size:15px;margin-top:14px">امسح الكود واستمع وشاهد مجموعة القصص 📱⭐</p>
+    </div>`
+  );
 }
 
 function refreshTotalStars() {
@@ -1038,7 +1119,7 @@ function renderPortfolioView() {
           <div class="w-12 h-12 rounded-2xl bg-[#F0F5FA] flex items-center justify-center text-2xl">${escapeHtml(st.avatar || '🌟')}</div>
           <div>
             <h4 class="font-black text-[#1E3F66]">${escapeHtml(st.name)}</h4>
-            <span class="bg-[#E8F8F5] text-[#16A085] text-[11px] font-black px-2.5 rounded-full">${escapeHtml(st.classroom)}</span>
+            <span class="bg-[#E8F8F5] text-[#16A085] text-[11px] font-black px-2.5 py-0.5 rounded-full">${escapeHtml(st.classroom)}</span>
           </div>
         </div>
         <div class="bg-[#FFFBEB] border border-[#F4B41A] rounded-xl px-2.5 py-1 font-black text-sm">${Number(st.stars || 0)} ⭐</div>
@@ -1187,7 +1268,8 @@ function exportBackupJSON() {
     exportedAt: new Date().toISOString(),
     students,
     stories,
-    exprLogs
+    exprLogs,
+    dalalDriveUrl
   };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
@@ -1212,11 +1294,16 @@ function importBackupJSON(ev) {
         activeStoryId = stories[0].id;
       }
       if (Array.isArray(data.exprLogs)) exprLogs = data.exprLogs;
+      if (typeof data.dalalDriveUrl === 'string' && data.dalalDriveUrl.trim()) {
+        dalalDriveUrl = data.dalalDriveUrl.trim();
+        try { localStorage.setItem(STORAGE_KEYS.dalalUrl, dalalDriveUrl); } catch (err) {}
+      }
       saveAllData();
       refreshTotalStars();
       refreshStudentDropdowns();
       renderStoryPills();
       loadCurrentStory();
+      renderDalalStoriesQr();
       renderPortfolioView();
       renderAdminStoriesList();
       showToast('تم استيراد البيانات بنجاح', '✅');
@@ -1306,6 +1393,7 @@ document.addEventListener('DOMContentLoaded', () => {
   refreshTotalStars();
   renderStoryPills();
   loadCurrentStory();
+  renderDalalStoriesQr();
   renderWorksheets();
   renderVocabChips();
   renderClassroomTabs();
