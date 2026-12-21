@@ -415,8 +415,8 @@
     <section id="sec-color" class="hidden-ui">
       <div class="panel mb-3 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 class="font-black text-[#1E3F66]">🖍️ أوراق العمل والتلوين (A4)</h3>
-          <p class="text-xs text-slate-500 font-semibold">جاهزة للطباعة</p>
+          <h3 class="font-black text-[#1E3F66]">🖍️ تطبيقات التلوين مع القصة (PDF)</h3>
+          <p class="text-xs text-slate-500 font-semibold">ملفات الوزارة الجاهزة للعرض والمسح والطباعة</p>
         </div>
         <div class="flex gap-2 w-full sm:w-auto">
           <select
@@ -967,8 +967,8 @@
     // [أ] مفاتيح التخزين والمساعدات العامة
     // =========================================================================
     const STORAGE_KEYS = {
-      students: 'bfn_students_v12',
-      stories: 'bfn_stories_v12',
+      students: 'bfn_students_v13',
+      stories: 'bfn_stories_v13',
       logs: 'bfn_logs_v9',
       pinHash: 'bfn_pin_hash_v1',
       dalalUrl: 'bfn_dalal_drive_v1'
@@ -1337,26 +1337,27 @@
       'وسائد'
     ];
 
-    const WORKSHEETS = [
+    const COLORING_PDFS = [
       {
-        t: 'رغيف الخباز ومشاركة الخير',
-        s: 'لوّن الأرغفة التي وزعها الخباز',
-        g: '<path d="M55 95H185L168 135H72Z"/><path d="M68 95C68 64 104 64 104 95Z"/><path d="M102 95C102 58 138 58 138 95Z"/><path d="M136 95C136 64 172 64 172 95Z"/>'
+        id: 'pdf_1',
+        title: 'تطبيق التلوين — ملف (1)',
+        subtitle: 'ملف PDF جاهز من الوزارة مرتبط بالقصص',
+        url: 'https://drive.google.com/file/d/1ZzF6I1Vyq9SwrKdIP4EJDJaSV8qxUnwq/view?usp=drivesdk',
+        previewUrl: 'https://drive.google.com/file/d/1ZzF6I1Vyq9SwrKdIP4EJDJaSV8qxUnwq/preview'
       },
       {
-        t: 'مكتبة السفينة الجميلة',
-        s: 'لوّن السفينة التي تحولت إلى مكتبة',
-        g: '<polygon points="120,24 120,88 172,88"/><polygon points="114,32 114,88 72,88"/><polygon points="48,94 192,94 172,130 68,130"/><rect x="85" y="102" width="12" height="20"/><rect x="105" y="102" width="12" height="20"/><rect x="125" y="102" width="12" height="20"/>'
+        id: 'pdf_2',
+        title: 'تطبيق التلوين — ملف (2)',
+        subtitle: 'ملف PDF جاهز من الوزارة مرتبط بالقصص',
+        url: 'https://drive.google.com/file/d/1DEztLmUMj_zHnqGnWf_Qvjs9qN0tFGs2/view?usp=drivesdk',
+        previewUrl: 'https://drive.google.com/file/d/1DEztLmUMj_zHnqGnWf_Qvjs9qN0tFGs2/preview'
       },
       {
-        t: 'مظلات اللعب ووسائد القراءة',
-        s: 'لوّن المظلة والوسائد من العباءة الكبيرة',
-        g: '<path d="M55 75Q120 22 185 75Z"/><line x1="120" y1="75" x2="120" y2="132"/><rect x="52" y="110" width="46" height="24" rx="8"/><rect x="142" y="110" width="46" height="24" rx="8"/>'
-      },
-      {
-        t: 'كيف حوّلنا الكبير إلى نافع؟',
-        s: 'صل كل شيء كبير بما تحوّل إليه',
-        g: '<rect x="155" y="28" width="62" height="26" rx="8"/><rect x="155" y="68" width="62" height="26" rx="8"/><rect x="155" y="108" width="62" height="26" rx="8"/><rect x="23" y="28" width="62" height="26" rx="8"/><rect x="23" y="68" width="62" height="26" rx="8"/><rect x="23" y="108" width="62" height="26" rx="8"/><text x="186" y="45" font-size="10" text-anchor="middle">رغيف ضخم</text><text x="186" y="85" font-size="10" text-anchor="middle">عباءة كبيرة</text><text x="186" y="125" font-size="10" text-anchor="middle">سفينة ضخمة</text><text x="54" y="45" font-size="10" text-anchor="middle">مكتبة أطفال</text><text x="54" y="85" font-size="10" text-anchor="middle">أرغفة للناس</text><text x="54" y="125" font-size="10" text-anchor="middle">وسائد ومظلات</text>'
+        id: 'pdf_3',
+        title: 'تطبيق التلوين — ملف (3)',
+        subtitle: 'ملف PDF جاهز من الوزارة مرتبط بالقصص',
+        url: 'https://drive.google.com/file/d/1tZGDB7FFZbAvWwJF6lo5c_8a-tmof3ii/view?usp=drivesdk',
+        previewUrl: 'https://drive.google.com/file/d/1tZGDB7FFZbAvWwJF6lo5c_8a-tmof3ii/preview'
       }
     ];
 
@@ -1892,37 +1893,82 @@
     // [ح] التلوين والطباعة
     // =========================================================================
     function renderWorksheets() {
-      $('worksheets-grid').innerHTML = WORKSHEETS.map((ws, idx) => `
-        <div class="panel flex flex-col gap-2">
-          <div class="bg-slate-50 rounded-2xl p-2 border">${buildWorksheetSvg(ws)}</div>
-          <h4 class="font-black text-[#1E3F66] text-sm">${escapeHtml(ws.t)}</h4>
-          <p class="text-xs text-slate-500 font-semibold">${escapeHtml(ws.s)}</p>
-          <button
-            type="button"
-            class="btn-press bg-[#F4B41A] text-[#1E3F66] font-black text-sm py-2 rounded-2xl"
-            onclick="printWorksheet(${idx})"
-          >
-            طباعة 🖨️
-          </button>
+      const grid = $('worksheets-grid');
+      if (!grid) return;
+
+      grid.innerHTML = COLORING_PDFS.map((pdf, idx) => `
+        <div class="panel flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h4 class="font-black text-[#1E3F66] text-sm">🖍️ ${escapeHtml(pdf.title)}</h4>
+              <p class="text-[11px] text-slate-500 font-semibold">${escapeHtml(pdf.subtitle)}</p>
+            </div>
+            <span class="bg-[#E8F8F5] text-[#16A085] text-[10px] font-black px-2.5 py-1 rounded-full shrink-0">PDF</span>
+          </div>
+
+          <div class="rounded-2xl overflow-hidden border-2 border-slate-200 bg-slate-50 aspect-[3/4]">
+            <iframe
+              src="${escapeHtml(pdf.previewUrl)}"
+              class="w-full h-full"
+              loading="lazy"
+              allow="autoplay"
+              title="${escapeHtml(pdf.title)}"
+            ></iframe>
+          </div>
+
+          <div class="flex items-center gap-3 bg-[#FFFBEB] border border-[#F4B41A] rounded-2xl p-2.5">
+            <div
+              id="coloring-qr-${idx}"
+              class="w-20 h-20 bg-white p-1 rounded-xl border border-[#1E3F66] flex items-center justify-center shrink-0"
+            ></div>
+            <div class="flex-1 flex flex-col gap-1.5">
+              <a
+                href="${escapeHtml(pdf.url)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-press text-center bg-[#1E3F66] text-[#F4B41A] font-black text-xs py-2 px-3 rounded-xl"
+              >
+                📂 فتح الملف / طباعة
+              </a>
+              <button
+                type="button"
+                class="btn-press bg-[#F4B41A] text-[#1E3F66] font-black text-xs py-1.5 px-3 rounded-xl"
+                onclick="printColoringPdfQr(${idx})"
+              >
+                🖨️ طباعة الباركود
+              </button>
+            </div>
+          </div>
         </div>
       `).join('');
+
+      COLORING_PDFS.forEach((pdf, idx) => {
+        const holder = $('coloring-qr-' + idx);
+        if (!holder) return;
+        try {
+          const qr = qrcode(0, 'M');
+          qr.addData(pdf.url);
+          qr.make();
+          holder.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+        } catch (err) {
+          holder.textContent = 'QR';
+        }
+      });
     }
 
-    function printWorksheet(idx) {
-      const ws = WORKSHEETS[idx];
+    function printColoringPdfQr(idx) {
+      const pdf = COLORING_PDFS[idx];
+      const holder = $('coloring-qr-' + idx);
+      if (!pdf || !holder) return;
       printHtmlContent(`
-        <div style="border:4px solid #1E3F66;border-radius:22px;padding:28px;text-align:center;max-width:700px;margin:0 auto">
-          <div style="display:flex;justify-content:space-between;border-bottom:3px solid #F4B41A;padding-bottom:10px;margin-bottom:16px">
-            <b style="color:#1E3F66">بالفرح نقرأ — روضة الفرح 🇰🇼</b>
-            <span style="color:#16A085;font-weight:bold">مبادرة طفل يقرأ</span>
+        <div style="border:4px solid #1E3F66;border-radius:24px;padding:30px;text-align:center;max-width:460px;margin:0 auto;background:#FFFBEB">
+          <div style="background:#1E3F66;color:#F4B41A;border-radius:14px;padding:8px 14px;font-weight:900;font-size:15px;margin-bottom:14px">
+            بالفرح نقرأ — روضة الفرح 🇰🇼
           </div>
-          <h2 style="color:#1E3F66;font-size:24px">${escapeHtml(ws.t)}</h2>
-          <p style="color:#475569">${escapeHtml(ws.s)}</p>
-          <div style="margin:30px auto">${buildWorksheetSvg(ws)}</div>
-          <div style="margin-top:50px;padding-top:14px;border-top:2px dashed #94A3B8;display:flex;justify-content:space-between;font-weight:bold;color:#1E3F66">
-            <span>اسم البطل/ة: ....................</span>
-            <span>الفصل: ............</span>
-          </div>
+          <h2 style="color:#1E3F66;font-size:20px;margin:10px 0 8px">${escapeHtml(pdf.title)}</h2>
+          <p style="color:#475569;font-size:13px;font-weight:700;margin-bottom:16px">${escapeHtml(pdf.subtitle)}</p>
+          <div style="width:220px;height:220px;margin:0 auto;background:#FFFFFF;padding:12px;border-radius:18px;border:3px solid #1E3F66">${holder.innerHTML}</div>
+          <p style="color:#1E3F66;font-weight:900;font-size:14px;margin-top:14px">امسح الكود لفتح ملف التلوين (PDF) والطباعة 📱</p>
         </div>
       `);
     }
@@ -2513,4 +2559,5 @@
     });
   </script>
 </body>
+
 </html>
