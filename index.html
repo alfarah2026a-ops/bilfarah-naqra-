@@ -135,7 +135,7 @@
       </div>
       <div class="mt-3 pt-3 border-t border-white/20">
         <div class="text-xs font-black text-[#F4B41A] mb-1.5">
-          أرشيف القصص (أولوية العرض لقصص أ. دلال دشتي):
+          أرشيف القصص (أولوية العرض لقصة صيّادان مع الأعداد):
         </div>
         <div id="story-pills" class="flex flex-wrap gap-2"></div>
       </div>
@@ -247,19 +247,26 @@
           </div>
         </div>
 
-        <!-- باركود القصة الحالية إن وُجد -->
+        <!-- باركود القصة الحالية (يتولد تلقائياً بدون الحاجة لرفع صور) -->
         <div
           id="story-qr-box"
           class="hidden-ui mt-3 bg-[#FFFBEB] border-2 border-[#F4B41A] rounded-2xl p-3 text-center"
         >
           <div id="story-qr-title" class="text-xs font-black text-[#1E3F66] mb-2"></div>
-          <img
-            id="story-qr-img"
-            src=""
-            alt="باركود القصة"
-            class="w-40 h-40 mx-auto rounded-2xl border-2 border-[#1E3F66] bg-white object-contain p-1"
-          >
-          <div class="mt-2 flex justify-center gap-2">
+          <div
+            id="story-qr-holder"
+            class="w-40 h-40 mx-auto rounded-2xl border-2 border-[#1E3F66] bg-white p-2 flex items-center justify-center"
+          ></div>
+          <div class="mt-2 flex flex-wrap justify-center gap-2">
+            <a
+              id="story-qr-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-press bg-[#1ABC9C] text-white font-black text-xs px-3 py-1.5 rounded-xl"
+            >
+              📂 فتح القصة
+            </a>
             <button
               type="button"
               class="btn-press bg-[#1E3F66] text-[#F4B41A] font-black text-xs px-3 py-1.5 rounded-xl"
@@ -343,6 +350,65 @@
           </div>
         </div>
       </div>
+
+      <!-- بطاقة باركود فيديوهات وصور المبادرة (Google Drive) -->
+      <div class="panel md:col-span-2 border-2 border-[#1ABC9C]" style="background: linear-gradient(180deg, #E8F8F5, #FFFFFF)">
+        <div class="text-center mb-3">
+          <span class="inline-block bg-[#1E3F66] text-[#F4B41A] text-xs font-black px-3 py-1 rounded-full">
+            🎞️ أرشيف الوسائط الرسمي للمبادرة
+          </span>
+          <h3 class="text-lg font-black text-[#1E3F66] mt-1">فيديوهات وصور مبادرة «طفل يقرأ»</h3>
+          <p class="text-xs font-bold text-slate-600">يمكن للمعلمات الاطلاع على المجلدات مباشرة أو مسح الباركود بكاميرا الجوال.</p>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <!-- فيديوهات المبادرة -->
+          <div class="bg-white rounded-3xl border-2 border-[#1E3F66] p-4 text-center flex flex-col items-center gap-2">
+            <h4 class="font-black text-[#1E3F66] text-sm">🎥 فيديوهات المبادرة</h4>
+            <div id="init-videos-qr" class="w-36 h-36 bg-white p-2 rounded-2xl border-2 border-[#F4B41A] flex items-center justify-center"></div>
+            <div class="flex flex-wrap justify-center gap-2 mt-1">
+              <a
+                href="https://drive.google.com/drive/folders/18I7hEkPD117GXHlirZMh8l2dDOFZccQf"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-press bg-[#1E3F66] text-[#F4B41A] font-black text-xs px-3 py-2 rounded-xl"
+              >
+                📂 فتح الفيديوهات
+              </a>
+              <button
+                type="button"
+                class="btn-press bg-[#F4B41A] text-[#1E3F66] font-black text-xs px-3 py-2 rounded-xl"
+                onclick="printMediaQr('init-videos-qr', 'فيديوهات مبادرة طفل يقرأ — روضة الفرح')"
+              >
+                🖨️ طباعة الكود
+              </button>
+            </div>
+          </div>
+
+          <!-- صور المبادرة -->
+          <div class="bg-white rounded-3xl border-2 border-[#1ABC9C] p-4 text-center flex flex-col items-center gap-2">
+            <h4 class="font-black text-[#1E3F66] text-sm">📸 صور المبادرة (للمعلمات)</h4>
+            <div id="init-photos-qr" class="w-36 h-36 bg-white p-2 rounded-2xl border-2 border-[#1ABC9C] flex items-center justify-center"></div>
+            <div class="flex flex-wrap justify-center gap-2 mt-1">
+              <a
+                href="https://drive.google.com/drive/folders/1K5cm-sAs9LDdPJdql9ClbJcp1wt-raWJ"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-press bg-[#1ABC9C] text-white font-black text-xs px-3 py-2 rounded-xl"
+              >
+                📂 فتح الصور
+              </a>
+              <button
+                type="button"
+                class="btn-press bg-[#F4B41A] text-[#1E3F66] font-black text-xs px-3 py-2 rounded-xl"
+                onclick="printMediaQr('init-photos-qr', 'صور مبادرة طفل يقرأ — روضة الفرح')"
+              >
+                🖨️ طباعة الكود
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
     </section>
 
     <!-- 2. قسم التلوين -->
@@ -516,6 +582,26 @@
         >
           🏆 فتح ملف إنجاز الأطفال التفصيلي
         </button>
+
+        <!-- روابط سريعة للمعلمة: فيديوهات وصور المبادرة -->
+        <div class="grid grid-cols-2 gap-2">
+          <a
+            href="https://drive.google.com/drive/folders/18I7hEkPD117GXHlirZMh8l2dDOFZccQf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-press text-center bg-[#1E3F66] text-[#F4B41A] font-black text-xs py-2.5 px-2 rounded-2xl"
+          >
+            🎥 فيديوهات المبادرة
+          </a>
+          <a
+            href="https://drive.google.com/drive/folders/1K5cm-sAs9LDdPJdql9ClbJcp1wt-raWJ"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-press text-center bg-[#1ABC9C] text-white font-black text-xs py-2.5 px-2 rounded-2xl"
+          >
+            📸 صور المبادرة
+          </a>
+        </div>
 
         <!-- تغيير رمز المرور -->
         <div class="bg-[#FFFBEB] border border-[#F4B41A] rounded-2xl p-3 flex gap-2 items-center">
@@ -881,8 +967,8 @@
     // [أ] مفاتيح التخزين والمساعدات العامة
     // =========================================================================
     const STORAGE_KEYS = {
-      students: 'bfn_students_v9',
-      stories: 'bfn_stories_v9',
+      students: 'bfn_students_v12',
+      stories: 'bfn_stories_v12',
       logs: 'bfn_logs_v9',
       pinHash: 'bfn_pin_hash_v1',
       dalalUrl: 'bfn_dalal_drive_v1'
@@ -890,6 +976,11 @@
 
     const DEFAULT_DALAL_DRIVE_URL = 'https://drive.google.com/drive/folders/1ZCEMTxYaQNa9AOOsKlnLEYlfoOw9sX1Q';
     const SARA_PORTFOLIO_URL = 'https://drive.google.com/drive/folders/1SV7avy3uXPkt1hUg1-HmZQtgLZw1q6rT';
+    const BADER_PORTFOLIO_URL = 'https://drive.google.com/drive/folders/1EVRFJX-AFqNUfbm2GjgQKGKWOXc7tNPV';
+    const SAYADAN_VIDEO_URL = 'https://drive.google.com/file/d/1eKL3d5mNeTPDCHC4-CkMAk9wRDi7rCLg/view?usp=drivesdk';
+    const SUN_FRIEND_VIDEO_URL = 'https://drive.google.com/file/d/1JrgvhXC0_lMRmC4KXZ4xe_G6tHrfEBMY/view?usp=drivesdk';
+    const INITIATIVE_VIDEOS_URL = 'https://drive.google.com/drive/folders/18I7hEkPD117GXHlirZMh8l2dDOFZccQf';
+    const INITIATIVE_PHOTOS_URL = 'https://drive.google.com/drive/folders/1K5cm-sAs9LDdPJdql9ClbJcp1wt-raWJ';
     const DEFAULT_PIN_PLAIN = '1234';
     const DEFAULT_PIN_HASH = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4';
 
@@ -971,7 +1062,7 @@
       [2, 'عبدالله العازمي', 1, 1, 1, 5, 5, '👦🏻', false, ''],
       [3, 'علي العازمي', 1, 0, 1, 3, 4, '👦🏽', false, ''],
       [4, 'علي حلاوة', 1, 0, 1, 3, 4, '👦🏻', false, ''],
-      [5, 'بدر الأذينة', 1, 1, 2, 4, 5, '👦🏽', false, ''],
+      [5, 'بدر الأذينة', 1, 1, 2, 4, 5, '👦🏽', true, BADER_PORTFOLIO_URL],
       [6, 'بشرى', 2, 1, 2, 5, 6, '👧🏽', false, ''],
       [7, 'زينب', 2, 0, 1, 3, 4, '👧🏻', false, ''],
       [8, 'مريم البطي', 2, 1, 2, 6, 6, '👧🏻', false, ''],
@@ -1003,11 +1094,11 @@
       {
         id: 'sadeeqat-alshams-dashti',
         title: 'قصة صديقة الشمس',
-        narrator: 'أداء المعلمة: دلال دشتي — روضة الفرح',
+        narrator: 'أداء المعلمة: دلال حاجي — روضة الفرح',
         emoji: '☀️',
-        priority: 1,
-        videoUrl: '',
-        qrImage: 'QR_20261215_082951_0000.png',
+        priority: 2,
+        videoUrl: SUN_FRIEND_VIDEO_URL,
+        qrImage: '',
         summary: 'قصة بأداء المعلمة دلال دشتي ضمن مبادرة «طفل يقرأ» في روضة الفرح، مع إمكانية فتحها عبر الباركود المرفق.',
         moral: 'القيمة التربوية: الإشراق والتفاؤل والمشاركة ينشران الفرح في كل مكان.',
         scenes: [
@@ -1028,10 +1119,10 @@
       {
         id: 'sayadan-numbers',
         title: 'قصة صيّادان مع الأعداد',
-        narrator: 'مبادرة «طفل يقرأ» — روضة الفرح',
+        narrator: 'أداء المعلمة: دلال حاجي — روضة الفرح',
         emoji: '⛵',
-        priority: 2,
-        videoUrl: '',
+        priority: 1,
+        videoUrl: SAYADAN_VIDEO_URL,
         qrImage: '',
         summary: 'رحلة بحرية ممتعة تعرّف أطفالنا على الأعداد من 1 إلى 10 في البحر والمرسى مع الصيّادين.',
         moral: 'القيمة التربوية: ربط القراءة بالعدّ والملاحظة ينمّي مهارات الطفل اللغوية والحسابية معاً.',
@@ -1209,6 +1300,8 @@
 
     function sortStoriesByPriority(list) {
       return [...list].sort((a, b) => {
+        if (a.id === 'sayadan-numbers') return -1;
+        if (b.id === 'sayadan-numbers') return 1;
         const aDashti = String(a.narrator || '').includes('دلال دشتي') ? 0 : 1;
         const bDashti = String(b.narrator || '').includes('دلال دشتي') ? 0 : 1;
         if (aDashti !== bDashti) return aDashti - bDashti;
@@ -1291,6 +1384,12 @@
     if (saraProfile) {
       saraProfile.hasPortfolio = true;
       saraProfile.portfolioUrl = SARA_PORTFOLIO_URL;
+    }
+
+    const baderProfile = students.find((x) => x.id === 5);
+    if (baderProfile) {
+      baderProfile.hasPortfolio = true;
+      baderProfile.portfolioUrl = BADER_PORTFOLIO_URL;
     }
 
     let stories = sortStoriesByPriority(loadFromStorage(STORAGE_KEYS.stories, DEFAULT_STORIES));
@@ -1476,11 +1575,24 @@
     function renderCurrentStoryQr() {
       const st = getCurrentStory();
       const box = $('story-qr-box');
-      if (!box) return;
+      const holder = $('story-qr-holder');
+      const linkBtn = $('story-qr-link');
+      if (!box || !holder) return;
 
-      if (st && st.qrImage) {
+      const targetUrl = (st && st.videoUrl) ? st.videoUrl.trim() : '';
+      if (targetUrl) {
         $('story-qr-title').textContent = `باركود ${st.title} (${st.narrator || 'روضة الفرح'})`;
-        $('story-qr-img').src = st.qrImage;
+        if (linkBtn) {
+          linkBtn.href = targetUrl;
+        }
+        try {
+          const qr = qrcode(0, 'M');
+          qr.addData(targetUrl);
+          qr.make();
+          holder.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+        } catch (err) {
+          holder.textContent = 'QR';
+        }
         box.classList.remove('hidden-ui');
       } else {
         box.classList.add('hidden-ui');
@@ -1511,12 +1623,48 @@
 
     function printCurrentStoryQr() {
       const st = getCurrentStory();
-      if (!st || !st.qrImage) return;
+      const holder = $('story-qr-holder');
+      if (!st || !st.videoUrl || !holder) return;
       printHtmlContent(`
         <div style="border:4px solid #1E3F66;border-radius:24px;padding:28px;text-align:center;max-width:440px;margin:0 auto;background:#FFFBEB">
+          <div style="background:#1E3F66;color:#F4B41A;border-radius:14px;padding:8px 14px;font-weight:900;font-size:15px;margin-bottom:14px">
+            بالفرح نقرأ — روضة الفرح 🇰🇼
+          </div>
           <h2 style="color:#1E3F66;font-size:22px;margin-bottom:8px">${escapeHtml(st.title)}</h2>
           <p style="color:#16A085;font-weight:900;font-size:14px;margin-bottom:16px">${escapeHtml(st.narrator || 'روضة الفرح')}</p>
-          <img src="${escapeHtml(st.qrImage)}" alt="باركود القصة" style="width:260px;height:260px;margin:0 auto;object-fit:contain;border-radius:16px">
+          <div style="width:220px;height:220px;margin:0 auto;background:#FFFFFF;padding:12px;border-radius:18px;border:3px solid #1E3F66">${holder.innerHTML}</div>
+          <p style="color:#1E3F66;font-weight:900;font-size:14px;margin-top:14px">امسح الكود لمشاهدة القصة 📱⭐</p>
+        </div>
+      `);
+    }
+
+    function renderInitiativeMediaQrs() {
+      const renderTo = (elId, url) => {
+        const holder = $(elId);
+        if (!holder) return;
+        try {
+          const qr = qrcode(0, 'M');
+          qr.addData(url);
+          qr.make();
+          holder.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+        } catch (err) {
+          holder.textContent = 'QR';
+        }
+      };
+      renderTo('init-videos-qr', INITIATIVE_VIDEOS_URL);
+      renderTo('init-photos-qr', INITIATIVE_PHOTOS_URL);
+    }
+
+    function printMediaQr(holderId, titleText) {
+      const qrHtml = $(holderId) ? $(holderId).innerHTML : '';
+      printHtmlContent(`
+        <div style="border:4px solid #1E3F66;border-radius:24px;padding:30px;text-align:center;max-width:460px;margin:0 auto;background:#E8F8F5">
+          <div style="background:#1E3F66;color:#F4B41A;border-radius:14px;padding:8px 14px;font-weight:900;font-size:15px;margin-bottom:14px">
+            بالفرح نقرأ — روضة الفرح 🇰🇼
+          </div>
+          <h2 style="color:#1E3F66;font-size:20px;margin:10px 0 16px">${escapeHtml(titleText)}</h2>
+          <div style="width:210px;height:210px;margin:0 auto;background:#FFFFFF;padding:12px;border-radius:18px;border:3px solid #1E3F66">${qrHtml}</div>
+          <p style="color:#1E3F66;font-weight:900;font-size:14px;margin-top:14px">امسح الكود للاطلاع عبر Google Drive 📱</p>
         </div>
       `);
     }
@@ -1546,6 +1694,7 @@
         localStorage.setItem(STORAGE_KEYS.dalalUrl, dalalDriveUrl);
       } catch (err) {}
       renderDalalStoriesQr();
+      renderInitiativeMediaQrs();
       showToast('تم تحديث الباركود بنجاح', '✅');
     }
 
@@ -1659,6 +1808,7 @@
     function playVideoUrl(url) {
       const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
       const igMatch = url.match(/instagram\.com\/(?:p|reel|tv)\/([\w-]+)/);
+      const gdMatch = url.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
       const frame = $('video-frame');
       const vid = $('video-el');
       $('video-empty').classList.add('hidden-ui');
@@ -1671,6 +1821,10 @@
       } else if (igMatch) {
         vid.classList.add('hidden-ui');
         frame.src = `https://www.instagram.com/p/${igMatch[1]}/embed`;
+        frame.classList.remove('hidden-ui');
+      } else if (gdMatch) {
+        vid.classList.add('hidden-ui');
+        frame.src = `https://drive.google.com/file/d/${gdMatch[1]}/preview`;
         frame.classList.remove('hidden-ui');
       } else {
         frame.classList.add('hidden-ui');
@@ -2073,7 +2227,7 @@
       const driveLink = $('qr-drive-link');
 
       if (st.portfolioUrl && st.portfolioUrl.trim()) {
-        caption.textContent = 'امسح الرمز لفتح ملف إنجاز الطفلة على Google Drive 📁';
+        caption.textContent = 'امسح الرمز لفتح ملف إنجاز الطفل على Google Drive 📁';
         driveLink.href = targetUrl;
         driveLink.classList.remove('hidden-ui');
       } else {
@@ -2229,6 +2383,7 @@
           renderStoryPills();
           loadCurrentStory();
           renderDalalStoriesQr();
+      renderInitiativeMediaQrs();
           renderPortfolioView();
           renderAdminStoriesList();
           showToast('تم استيراد البيانات بنجاح', '✅');
@@ -2350,6 +2505,7 @@
       renderStoryPills();
       loadCurrentStory();
       renderDalalStoriesQr();
+      renderInitiativeMediaQrs();
       renderWorksheets();
       renderVocabChips();
       renderClassroomTabs();
@@ -2357,5 +2513,4 @@
     });
   </script>
 </body>
-
 </html>
