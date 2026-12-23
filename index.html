@@ -967,8 +967,8 @@
     // [أ] مفاتيح التخزين والمساعدات العامة
     // =========================================================================
     const STORAGE_KEYS = {
-      students: 'bfn_students_v13',
-      stories: 'bfn_stories_v13',
+      students: 'bfn_students_v14',
+      stories: 'bfn_stories_v14',
       logs: 'bfn_logs_v9',
       pinHash: 'bfn_pin_hash_v1',
       dalalUrl: 'bfn_dalal_drive_v1'
@@ -977,6 +977,10 @@
     const DEFAULT_DALAL_DRIVE_URL = 'https://drive.google.com/drive/folders/1ZCEMTxYaQNa9AOOsKlnLEYlfoOw9sX1Q';
     const SARA_PORTFOLIO_URL = 'https://drive.google.com/drive/folders/1SV7avy3uXPkt1hUg1-HmZQtgLZw1q6rT';
     const BADER_PORTFOLIO_URL = 'https://drive.google.com/drive/folders/1EVRFJX-AFqNUfbm2GjgQKGKWOXc7tNPV';
+    const BUSHRA_PORTFOLIO_URL = 'https://drive.google.com/drive/folders/1tylEyOT7fdXRTweXe3zmQQbxje1p-iGz';
+    const ZAINAB_PORTFOLIO_URL = 'https://drive.google.com/drive/folders/1uxXBMtyWJORSsLE21N5PVmw9exgggsEq';
+    const AZZAM_PORTFOLIO_URL = 'https://drive.google.com/drive/folders/1hlC__myKMn0Vwf0LYkLWljIcP7eJPoRb';
+    const ZAHRAA_PORTFOLIO_URL = 'https://drive.google.com/drive/folders/1alX-OUNLdQKualBblaswrrlqNjTCbEFF';
     const SAYADAN_VIDEO_URL = 'https://drive.google.com/file/d/1eKL3d5mNeTPDCHC4-CkMAk9wRDi7rCLg/view?usp=drivesdk';
     const SUN_FRIEND_VIDEO_URL = 'https://drive.google.com/file/d/1JrgvhXC0_lMRmC4KXZ4xe_G6tHrfEBMY/view?usp=drivesdk';
     const INITIATIVE_VIDEOS_URL = 'https://drive.google.com/drive/folders/18I7hEkPD117GXHlirZMh8l2dDOFZccQf';
@@ -1059,19 +1063,11 @@
 
     const RAW_STUDENT_ROWS = [
       [1, 'سارة الحسن', 1, 1, 2, 6, 6, '👧🏻', true, SARA_PORTFOLIO_URL],
-      [2, 'عبدالله العازمي', 1, 1, 1, 5, 5, '👦🏻', false, ''],
-      [3, 'علي العازمي', 1, 0, 1, 3, 4, '👦🏽', false, ''],
-      [4, 'علي حلاوة', 1, 0, 1, 3, 4, '👦🏻', false, ''],
-      [5, 'بدر الأذينة', 1, 1, 2, 4, 5, '👦🏽', true, BADER_PORTFOLIO_URL],
-      [6, 'بشرى', 2, 1, 2, 5, 6, '👧🏽', false, ''],
-      [7, 'زينب', 2, 0, 1, 3, 4, '👧🏻', false, ''],
-      [8, 'مريم البطي', 2, 1, 2, 6, 6, '👧🏻', false, ''],
-      [9, 'عبداللطيف العميري', 2, 0, 1, 3, 4, '👦🏻', false, ''],
-      [10, 'زهراء', 3, 0, 1, 4, 4, '👧🏽', false, ''],
-      [11, 'عزام', 3, 1, 1, 4, 5, '👦🏻', false, ''],
-      [12, 'فارس', 4, 0, 1, 3, 4, '👦🏽', false, ''],
-      [13, 'رهف', 5, 0, 1, 3, 4, '👧🏻', false, ''],
-      [14, 'دلال الرشيد', 6, 1, 2, 5, 6, '👧🏽', false, '']
+      [2, 'بدر الأذينة', 1, 1, 2, 4, 5, '👦🏽', true, BADER_PORTFOLIO_URL],
+      [3, 'بشرى', 2, 1, 2, 5, 6, '👧🏽', true, BUSHRA_PORTFOLIO_URL],
+      [4, 'زينب عبدالعزيز', 2, 0, 1, 3, 4, '👧🏻', true, ZAINAB_PORTFOLIO_URL],
+      [5, 'عزام أحمد', 3, 1, 1, 4, 5, '👦🏻', true, AZZAM_PORTFOLIO_URL],
+      [6, 'زهراء', 3, 0, 1, 4, 4, '👧🏽', true, ZAHRAA_PORTFOLIO_URL]
     ];
 
     const DEFAULT_STUDENTS = RAW_STUDENT_ROWS.map((r) => ({
@@ -1374,24 +1370,29 @@
     // [هـ] حالة التطبيق التشغيلية
     // =========================================================================
     let students = loadFromStorage(STORAGE_KEYS.students, DEFAULT_STUDENTS);
-    [5, 7, 10, 11].forEach((id) => {
+    [2, 4, 5, 6].forEach((id) => {
       const st = students.find((x) => x.id === id);
       if (st && st.recited === undefined) {
         st.recited = true;
       }
     });
 
-    const saraProfile = students.find((x) => x.id === 1);
-    if (saraProfile) {
-      saraProfile.hasPortfolio = true;
-      saraProfile.portfolioUrl = SARA_PORTFOLIO_URL;
-    }
+    const PORTFOLIO_LINKS_BY_ID = {
+      1: SARA_PORTFOLIO_URL,
+      2: BADER_PORTFOLIO_URL,
+      3: BUSHRA_PORTFOLIO_URL,
+      4: ZAINAB_PORTFOLIO_URL,
+      5: AZZAM_PORTFOLIO_URL,
+      6: ZAHRAA_PORTFOLIO_URL
+    };
 
-    const baderProfile = students.find((x) => x.id === 5);
-    if (baderProfile) {
-      baderProfile.hasPortfolio = true;
-      baderProfile.portfolioUrl = BADER_PORTFOLIO_URL;
-    }
+    Object.entries(PORTFOLIO_LINKS_BY_ID).forEach(([id, url]) => {
+      const profile = students.find((x) => x.id === Number(id));
+      if (profile) {
+        profile.hasPortfolio = true;
+        profile.portfolioUrl = url;
+      }
+    });
 
     let stories = sortStoriesByPriority(loadFromStorage(STORAGE_KEYS.stories, DEFAULT_STORIES));
     let exprLogs = loadFromStorage(STORAGE_KEYS.logs, DEFAULT_EXPR_LOGS);
@@ -2294,7 +2295,7 @@
     function resetAllData() {
       if (!confirm('إعادة ضبط كل البيانات إلى الوضع الافتراضي؟')) return;
       students = JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
-      [5, 7, 10, 11].forEach((id) => {
+      [2, 4, 5, 6].forEach((id) => {
         const st = students.find((x) => x.id === id);
         if (st) st.recited = true;
       });
