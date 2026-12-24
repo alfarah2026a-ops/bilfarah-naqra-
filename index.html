@@ -991,15 +991,15 @@
     // [أ] مفاتيح التخزين والمساعدات العامة
     // =========================================================================
     const STORAGE_KEYS = {
-      students: 'bfn_students_v15',
-      stories: 'bfn_stories_v15',
+      students: 'bfn_students_v16',
+      stories: 'bfn_stories_v16',
       logs: 'bfn_logs_v9',
       pinHash: 'bfn_pin_hash_v1',
       dalalUrl: 'bfn_dalal_drive_v1'
     };
 
     const DEFAULT_DALAL_DRIVE_URL = 'https://drive.google.com/drive/folders/1ZCEMTxYaQNa9AOOsKlnLEYlfoOw9sX1Q';
-    const INITIATIVE_BADGE_IMAGE_URL = './child-reads.jpg_.jpg';
+    const INITIATIVE_BADGE_IMAGE_URL = './child-reads.jpg';
     const SARA_PORTFOLIO_URL = 'https://drive.google.com/drive/folders/1SV7avy3uXPkt1hUg1-HmZQtgLZw1q6rT';
     const BADER_PORTFOLIO_URL = 'https://drive.google.com/drive/folders/1EVRFJX-AFqNUfbm2GjgQKGKWOXc7tNPV';
     const BUSHRA_PORTFOLIO_URL = 'https://drive.google.com/drive/folders/1tylEyOT7fdXRTweXe3zmQQbxje1p-iGz';
@@ -2579,7 +2579,7 @@
       box.classList.remove('hidden-ui');
       box.style.display = 'flex';
       const primarySrc = String(INITIATIVE_BADGE_IMAGE_URL || '').trim();
-      const candidates = [primarySrc, './child-reads.jpg', './child-reads.jpg_.jpg'].filter(Boolean);
+      const candidates = [primarySrc, './child-reads.jpg_.jpg'].filter(Boolean);
       if (img && candidates.length) {
         let idx = 0;
         const tryNext = () => {
