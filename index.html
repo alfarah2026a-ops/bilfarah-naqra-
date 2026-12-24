@@ -93,17 +93,41 @@
           المديرة المساعدة أ: <span class="text-[#F4B41A]">دلال الختلان</span>
         </p>
       </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <button
-          type="button"
-          class="btn-press bg-white text-[#1E3F66] font-black text-xs px-2.5 py-2 rounded-xl"
-          onclick="openModal('install')"
+      <div class="flex flex-col items-end gap-1 shrink-0">
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            class="btn-press bg-white text-[#1E3F66] font-black text-xs px-2.5 py-2 rounded-xl"
+            onclick="openModal('install')"
+          >
+            📲 تثبيت
+          </button>
+          <div class="bg-[#152D4A] rounded-xl px-2.5 py-1 text-center">
+            <div class="text-[9px] text-slate-300">مجموع النجوم</div>
+            <b id="total-stars" class="text-[#F4B41A]">0</b> ⭐
+          </div>
+        </div>
+        <div
+          id="initiative-badge-fixed"
+          aria-label="مبادرة طفل يقرأ"
+          class="flex items-center gap-1.5 bg-[#FFFBEB] text-[#1E3F66] border border-[#F4B41A] rounded-xl px-2 py-0.5 shadow-sm select-none"
         >
-          📲 تثبيت
-        </button>
-        <div class="bg-[#152D4A] rounded-xl px-2.5 py-1 text-center">
-          <div class="text-[9px] text-slate-300">مجموع النجوم</div>
-          <b id="total-stars" class="text-[#F4B41A]">0</b> ⭐
+          <img
+            id="initiative-badge-img"
+            alt="مبادرة طفل يقرأ"
+            class="w-6 h-6 rounded-lg object-cover border border-[#1E3F66]/30 hidden-ui"
+          >
+          <svg
+            id="initiative-badge-fallback"
+            viewBox="0 0 32 32"
+            class="w-6 h-6 shrink-0"
+            aria-hidden="true"
+          >
+            <rect width="32" height="32" rx="7" fill="#1E3F66"/>
+            <path d="M8 22V11c2.5-1.2 5.5-1.2 8 0 2.5-1.2 5.5-1.2 8 0v11c-2.5-1.2-5.5-1.2-8 0-2.5-1.2-5.5-1.2-8 0z" fill="#F4B41A"/>
+            <circle cx="16" cy="8" r="3" fill="#1ABC9C"/>
+          </svg>
+          <span class="text-[10px] font-black leading-none whitespace-nowrap">طفل يقرأ</span>
         </div>
       </div>
     </div>
@@ -975,6 +999,7 @@
     };
 
     const DEFAULT_DALAL_DRIVE_URL = 'https://drive.google.com/drive/folders/1ZCEMTxYaQNa9AOOsKlnLEYlfoOw9sX1Q';
+    const INITIATIVE_BADGE_IMAGE_URL = './child-reads.jpg_.jpg';
     const SARA_PORTFOLIO_URL = 'https://drive.google.com/drive/folders/1SV7avy3uXPkt1hUg1-HmZQtgLZw1q6rT';
     const BADER_PORTFOLIO_URL = 'https://drive.google.com/drive/folders/1EVRFJX-AFqNUfbm2GjgQKGKWOXc7tNPV';
     const BUSHRA_PORTFOLIO_URL = 'https://drive.google.com/drive/folders/1tylEyOT7fdXRTweXe3zmQQbxje1p-iGz';
@@ -2304,6 +2329,7 @@
       refreshTotalStars();
       refreshStudentDropdowns();
       renderPortfolioView();
+      lockInitiativeBadge();
       showToast('تمت إعادة الضبط', '🔄');
     }
 
@@ -2545,7 +2571,30 @@
       } catch (err) {}
     })();
 
+    function lockInitiativeBadge() {
+      const box = $('initiative-badge-fixed');
+      const img = $('initiative-badge-img');
+      const fallback = $('initiative-badge-fallback');
+      if (!box) return;
+      box.classList.remove('hidden-ui');
+      box.style.display = 'flex';
+      const src = String(INITIATIVE_BADGE_IMAGE_URL || '').trim();
+      if (src && img) {
+        img.src = src;
+        img.classList.remove('hidden-ui');
+        img.onerror = () => {
+          img.classList.add('hidden-ui');
+          if (fallback) fallback.classList.remove('hidden-ui');
+        };
+        if (fallback) fallback.classList.add('hidden-ui');
+      } else {
+        if (img) img.classList.add('hidden-ui');
+        if (fallback) fallback.classList.remove('hidden-ui');
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
+      lockInitiativeBadge();
       refreshStudentDropdowns();
       renderMainNav();
       refreshTotalStars();
