@@ -110,17 +110,17 @@
         <div
           id="initiative-badge-fixed"
           aria-label="مبادرة طفل يقرأ"
-          class="flex items-center gap-1.5 bg-[#FFFBEB] text-[#1E3F66] border border-[#F4B41A] rounded-xl px-2 py-0.5 shadow-sm select-none"
+          class="flex items-center gap-1.5 bg-white text-[#1E3F66] border border-[#F4B41A] rounded-xl px-2 py-0.5 shadow-sm select-none"
         >
           <img
             id="initiative-badge-img"
             alt="مبادرة طفل يقرأ"
-            class="w-6 h-6 rounded-lg object-cover border border-[#1E3F66]/30 hidden-ui"
+            class="w-8 h-8 rounded-lg object-contain bg-white border border-[#1E3F66]/20 hidden-ui"
           >
           <svg
             id="initiative-badge-fallback"
             viewBox="0 0 32 32"
-            class="w-6 h-6 shrink-0"
+            class="w-8 h-8 shrink-0"
             aria-hidden="true"
           >
             <rect width="32" height="32" rx="7" fill="#1E3F66"/>
@@ -2578,15 +2578,25 @@
       if (!box) return;
       box.classList.remove('hidden-ui');
       box.style.display = 'flex';
-      const src = String(INITIATIVE_BADGE_IMAGE_URL || '').trim();
-      if (src && img) {
-        img.src = src;
-        img.classList.remove('hidden-ui');
-        img.onerror = () => {
-          img.classList.add('hidden-ui');
-          if (fallback) fallback.classList.remove('hidden-ui');
+      const primarySrc = String(INITIATIVE_BADGE_IMAGE_URL || '').trim();
+      const candidates = [primarySrc, './child-reads.jpg', './child-reads.jpg_.jpg'].filter(Boolean);
+      if (img && candidates.length) {
+        let idx = 0;
+        const tryNext = () => {
+          if (idx >= candidates.length) {
+            img.classList.add('hidden-ui');
+            if (fallback) fallback.classList.remove('hidden-ui');
+            return;
+          }
+          const url = candidates[idx++];
+          img.onload = () => {
+            img.classList.remove('hidden-ui');
+            if (fallback) fallback.classList.add('hidden-ui');
+          };
+          img.onerror = tryNext;
+          img.src = url + (url.includes('?') ? '&' : '?') + 'v=15';
         };
-        if (fallback) fallback.classList.add('hidden-ui');
+        tryNext();
       } else {
         if (img) img.classList.add('hidden-ui');
         if (fallback) fallback.classList.remove('hidden-ui');
